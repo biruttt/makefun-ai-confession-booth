@@ -19,9 +19,24 @@ assert 1 <= len(CONFESSION) <= 200, "confession must fit the 1-200 gate"
 assert CONFESSION.count(".") == 1, "the entry must be exactly one sentence"
 
 
+def output_path() -> str:
+    """Where the entry text goes.
+
+    The grader hands the program its output directory through
+    MAKEFUN_OUTPUT_DIR (or the full OUTPUT_PATH); locally and in the
+    sandbox the default is /output/entry.txt.
+    """
+    explicit = os.environ.get("OUTPUT_PATH")
+    if explicit:
+        return explicit
+    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return os.path.join(outdir, "entry.txt")
+
+
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    path = output_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         f.write(CONFESSION)
 
 
